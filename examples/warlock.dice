@@ -1,0 +1,23 @@
+  \ Weapon vs Eldritch Blast — Target AC 16 \
+  TARGET_AC: 16
+  WEAPON_DMG: 1d8
+  WEAPON_MOD: 7      \ +5 CHA, +2 Dueling \
+  WEAPON_TOHIT: 9    \ +5 CHA, +4 Proficiency \
+  BLAST_DMG: 1d10
+  BLAST_MOD: 5       \ +5 CHA (Agonizing Blast) \
+  BLAST_TOHIT: 11    \ +5 CHA, +4 Proficiency, +2 Rod of the Pact Keeper \
+
+  function: attack ROLL:n plus TOHIT:n vs AC:n damage DAMAGE:d {
+    if ROLL + TOHIT >= AC { result: DAMAGE }
+    result: 0
+  }
+
+  \ Two weapon attacks: 1d8+7 each \
+  output [attack d20 plus WEAPON_TOHIT vs TARGET_AC damage WEAPON_DMG+WEAPON_MOD]
+       + [attack d20 plus WEAPON_TOHIT vs TARGET_AC damage WEAPON_DMG+WEAPON_MOD]
+       named "2x Weapon Attack (+[WEAPON_TOHIT], [WEAPON_DMG]+[WEAPON_MOD])"
+
+  \ Two eldritch blasts: 1d10+5 each \
+  output [attack d20 plus BLAST_TOHIT vs TARGET_AC damage BLAST_DMG+BLAST_MOD]
+       + [attack d20 plus BLAST_TOHIT vs TARGET_AC damage BLAST_DMG+BLAST_MOD]
+       named "2x Eldritch Blast (+[BLAST_TOHIT], [BLAST_DMG]+[BLAST_MOD])"

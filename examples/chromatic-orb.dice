@@ -1,0 +1,27 @@
+\ Returns 1 if the (sorted) sequence has any adjacent duplicates, else 0 \
+function: dup in ROLL:s {
+  D: 0
+  loop I over {2..#ROLL} {
+    if (I@ROLL) = ((I-1)@ROLL) { D: 1 }
+  }
+  result: D
+}
+
+\ Number of leaps with up to N allowed.                       \
+\ L is 0 or 1; multiplying avoids branching on a die-value.   \
+function: leaps remaining N:n {
+  if N = 0 { result: 0 }
+  L: [dup in 5d8]
+  result: L * (1 + [leaps remaining N-1])
+}
+
+\ Extra damage produced by up to N leaps \
+function: leap damage remaining N:n {
+  if N = 0 { result: 0 }
+  L: [dup in 5d8]
+  result: L * (5d8 + [leap damage remaining N-1])
+}
+
+output 5d8                              named "Damage per hit (level 3)"
+output [leaps remaining 3]              named "Number of leaps (level 3)"
+output 5d8 + [leap damage remaining 3]  named "Total damage if all hit"

@@ -1,0 +1,26 @@
+\ Compare damage: Eldritch Blast vs Cloud of Daggers vs Witch Bolt \
+
+AC: 18
+SPELL_ATTACK: 11
+ROUNDS: 3
+EB_BEAMS: 2
+EB_BONUS: 5
+SPELL_LEVEL: 5
+
+function: attack ROLL:n damage DAMAGE:d crit CRIT:d {
+  if ROLL = 1 { result: 0 }
+  if ROLL = 20 { result: DAMAGE + CRIT }
+  if ROLL + SPELL_ATTACK >= AC { result: DAMAGE }
+  result: 0
+}
+
+\ a) Eldritch Blast: 2 beams per round \
+EB_BEAM: [attack d20 damage d10+EB_BONUS crit d10]
+output (EB_BEAMS*ROUNDS)d(EB_BEAM) named "a) Eldritch Blast"
+
+\ b) Cloud of Daggers: (2*LEVEL)d4 automatic each round (base 4d4 at 2nd, +2d4/level) \
+output (2*SPELL_LEVEL*ROUNDS)d4 named "b) Cloud of Daggers"
+
+\ c) Witch Bolt: (LEVEL+1)d12 on hit round 1, then 1d12+bonus auto (base 2d12 at 1st, +1d12/level) \
+WB_INITIAL: [attack d20 damage (SPELL_LEVEL+1)d12 crit (SPELL_LEVEL+1)d12]
+output WB_INITIAL + (ROUNDS-1)d12 named "c) Witch Bolt"

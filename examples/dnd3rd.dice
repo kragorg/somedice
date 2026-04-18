@@ -1,0 +1,70 @@
+\ D&D 3rd Edition combat example from Anydice.com \
+\ <https://anydice.com/articles/dnd3-attacks/>    \
+function: ROLL:n vs AC:n {
+ if ROLL >= THREAT & ROLL + ATTACK >= AC {
+  result: [threat d20]
+ }
+ if ROLL + ATTACK >= AC | ROLL = 20 { result: DAMAGE }
+ result: 0
+}
+
+function: threat ROLL:n {
+ if ROLL + ATTACK >= AC | ROLL = 20 {
+  result: CRITICAL d DAMAGE
+ }
+ result: DAMAGE
+}
+
+AC: d{14..20}
+STRENGTH: 3
+ATTACK: 1 + STRENGTH
+
+DAMAGE: 1d8 + STRENGTH
+THREAT: 20
+CRITICAL: 3
+output [d20 vs AC] named "Battleaxe"
+
+DAMAGE: 1d8 + STRENGTH
+THREAT: 19
+CRITICAL: 2
+output [d20 vs AC] named "Longsword"
+
+DAMAGE: 1d6 + STRENGTH
+THREAT: 20
+CRITICAL: 4
+output [d20 vs AC] named "Pick, heavy"
+
+DAMAGE: 1d6 + STRENGTH
+THREAT: 18
+CRITICAL: 2
+output [d20 vs AC] named "Scimitar"
+
+DAMAGE: 2d4 + STRENGTH * 3/2
+THREAT: 18
+CRITICAL: 2
+output [d20 vs AC] named "Falchion"
+
+DAMAGE: 1d12 + STRENGTH * 3/2
+THREAT: 20
+CRITICAL: 3
+output [d20 vs AC] named "Greataxe"
+
+DAMAGE: 1d10 + STRENGTH * 3/2
+THREAT: 19
+CRITICAL: 2
+output [d20 vs AC] named "Flail, heavy"
+
+DAMAGE: 2d6 + STRENGTH * 3/2
+THREAT: 19
+CRITICAL: 2
+output [d20 vs AC] named "Greatsword"
+
+DAMAGE: 1d10 + STRENGTH * 3/2
+THREAT: 20
+CRITICAL: 3
+output [d20 vs AC] named "Halberd"
+
+DAMAGE: 2d4 + STRENGTH * 3/2
+THREAT: 20
+CRITICAL: 4
+output [d20 vs AC] named "Scythe"
